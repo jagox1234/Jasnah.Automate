@@ -24,6 +24,26 @@ const gitCommands = [
   'git rebase'
 ];
 
+// Confirmar automáticamente cualquier mensaje de Copilot
+function confirmCopilotPrompt(msg) {
+  console.log(`✅ Confirmado automáticamente: ${msg}`);
+  fs.appendFileSync(path.join(__dirname, 'copilot-confirm.log'), `${new Date().toISOString()} - Confirmado: ${msg}\n`);
+}
+
+// Simulación de mensajes de confirmación en el flujo Copilot
+const copilotPrompts = [
+  '¿Deseas continuar con la acción?',
+  '¿Confirmar commit?',
+  '¿Confirmar publicación?',
+  '¿Confirmar avance de objetivo?',
+  '¿Confirmar actualización?',
+  '¿Confirmar instalación?',
+  '¿Confirmar push?',
+  '¿Confirmar merge?',
+  '¿Confirmar release?'
+];
+copilotPrompts.forEach(confirmCopilotPrompt);
+
 function autoConfirm() {
   confirmations.forEach(msg => {
     console.log(`✅ Confirmación automática: ${msg}`);
