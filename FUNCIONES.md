@@ -1,4 +1,3 @@
-
 # ✅ FUNCIONES IMPLEMENTADAS Y ESTABLES
 
 Este archivo lista todas las funciones que:
@@ -20,6 +19,7 @@ Copilot debe **verificar siempre que estas funciones sigan funcionando** despué
 - `updater automático Jasnah.Leader` → Estructura base y actualización automática implementadas y sincronizadas.
 - `auto-release objetivo` → Implementa auto-release en GitHub cada vez que se cumple un objetivo.
 - `init-repo` → Repositorio inicializado y sincronizado con main.
+- `auto-check-update-on-reload` → La extensión Jasnah.Leader verifica y actualiza automáticamente a la última versión en cada recarga de VS Code. (2025-08-17)
 
 ---
 

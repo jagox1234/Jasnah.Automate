@@ -1,4 +1,3 @@
-
 # 🎯 OBJETIVOS DE DESARROLLO
 
 Este archivo define:
@@ -13,8 +12,6 @@ Copilot debe leer este archivo **solo después de comprobar que todo funciona bi
 
 ## 🔹 Objetivos activos
 
-
-* La extensión Jasnah.Leader debe verificar si está en la versión más nueva cada vez que se recarga VS Code. Si no lo está, debe actualizarse automáticamente.
 
 * Dejar la extensión Jasnah.Leader funcionando en VS Code.
 * Integrar OpenAI API para dar órdenes a Copilot.
@@ -32,4 +29,4 @@ Copilot debe leer este archivo **solo después de comprobar que todo funciona bi
 ---
 
 ## ✅ Objetivos cumplidos
-*(vacío al inicio, se irán añadiendo aquí los nuevos cumplidos)*
+* La extensión Jasnah.Leader verifica si está en la versión más nueva cada vez que se recarga VS Code y se actualiza automáticamente si es necesario. Objetivo cumplido y movido a FUNCIONES.md (2025-08-17)
