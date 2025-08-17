@@ -4,7 +4,7 @@
   "private": true,
   "description": "Root package for Jasnah.Automate governance and automation.",
   "scripts": {
-    "prepare": "husky install",
+    "prepare": "[ \"$CI\" = \"true\" ] || husky install",
     "test": "npx mocha jasnah-leader/tests/**/*.js"
   },
   "devDependencies": {
