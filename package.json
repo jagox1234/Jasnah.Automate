@@ -8,7 +8,11 @@
     "test": "echo 'Sin tests definidos aún' && exit 0"
   },
   "devDependencies": {
+    "@types/node-fetch": "^2.6.13",
     "husky": "^8.0.0",
     "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
   }
 }
