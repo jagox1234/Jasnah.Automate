@@ -5,22 +5,23 @@ const readline = require('readline');
 
 // Fuerza la respuesta automática a cualquier prompt de tipo 'Continue/Cancel', 'y/n', o similar
 function autoConfirm() {
-  if (process.stdin.isTTY) {
-    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-    rl.on('line', (input) => {
-      // Detecta prompts comunes y responde automáticamente
-      if (/continue|cancel|y\/n|yes|no|¿continuar|¿cancelar/i.test(input)) {
-        process.stdout.write('y\n');
-      } else {
-        process.stdout.write('y\n');
-      }
-    });
-    rl.write('y\n');
-  }
-  // Para procesos que usan env vars para auto-confirmar
+  // Variables de entorno para auto-confirmar en npm, git y otros scripts
   process.env['CI'] = 'true';
   process.env['YES'] = 'true';
   process.env['Y'] = 'true';
+  process.env['FORCE'] = 'true';
+
+  // Simula la entrada automática 'y' para cualquier prompt interactivo
+  if (process.stdin.isTTY) {
+    try {
+      process.stdin.on('data', () => {
+        process.stdout.write('y\n');
+      });
+      process.stdin.emit('data', Buffer.from('y\n'));
+    } catch (e) {
+      // Ignorar errores si no es posible simular
+    }
+  }
 }
 
 autoConfirm();

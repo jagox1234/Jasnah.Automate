@@ -31,58 +31,72 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deactivate = exports.activate = void 0;
-// Usar node-fetch para la petición HTTP
-const node_fetch_1 = __importDefault(require("node-fetch"));
 // Usar fetch en vez de https para compatibilidad con VS Code
 const vscode = __importStar(require("vscode"));
 const panel_1 = require("./panel");
+const https = __importStar(require("https"));
+const fs = __importStar(require("fs"));
+const path = __importStar(require("path"));
 // Declaración para node-fetch si no existe
 // @ts-ignore
 function checkAndUpdateExtension(context) {
     var _a;
     const extensionId = 'jagox1234.jasnah-leader-extension';
     const currentVersion = (_a = vscode.extensions.getExtension(extensionId)) === null || _a === void 0 ? void 0 : _a.packageJSON.version;
-    // Consulta la última versión publicada en el Marketplace usando fetch
-    const body = JSON.stringify({
-        filters: [{
-                criteria: [{
-                        filterType: 7,
-                        value: extensionId
-                    }]
-            }],
-        flags: 0x1 | 0x2 | 0x80
-    });
-    (0, node_fetch_1.default)('https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json;api-version=3.0-preview.1'
-        },
-        body
-    })
-        .then((response) => __awaiter(this, void 0, void 0, function* () {
-        var _b, _c, _d;
-        if (!response.ok)
-            throw new Error('No se pudo consultar el Marketplace');
-        const result = yield response.json();
-        const latestVersion = (_d = (_c = (_b = result.results[0]) === null || _b === void 0 ? void 0 : _b.extensions[0]) === null || _c === void 0 ? void 0 : _c.versions[0]) === null || _d === void 0 ? void 0 : _d.version;
-        if (latestVersion && currentVersion && latestVersion !== currentVersion) {
-            vscode.window.showInformationMessage(`Actualizando Jasnah Leader a la versión ${latestVersion}...`);
-            vscode.commands.executeCommand('workbench.extensions.action.updateExtension', extensionId);
-        }
-    }))
-        .catch(() => {
-        vscode.window.showErrorMessage('No se pudo conectar al Marketplace para verificar la versión.');
+    // Consulta la última release en GitHub
+    https.get('https://api.github.com/repos/jagox1234/Jasnah.Automate/releases/latest', {
+        headers: { 'User-Agent': 'VSCode' }
+    }, (res) => {
+        let data = '';
+        res.on('data', chunk => data += chunk);
+        res.on('end', () => {
+            var _a, _b;
+            const release = JSON.parse(data);
+            const latestVersion = (_a = release.tag_name) === null || _a === void 0 ? void 0 : _a.replace(/^v/, '');
+            const asset = (_b = release.assets) === null || _b === void 0 ? void 0 : _b.find((a) => a.name.endsWith('.vsix'));
+            if (latestVersion && currentVersion && latestVersion !== currentVersion && asset) {
+                vscode.window.showInformationMessage(`Descargando e instalando Jasnah Leader v${latestVersion} desde GitHub...`);
+                const vsixPath = path.join(context.globalStorageUri.fsPath, asset.name);
+                const file = fs.createWriteStream(vsixPath);
+                https.get(asset.browser_download_url, (response) => {
+                    response.pipe(file);
+                    file.on('finish', () => {
+                        file.close();
+                        vscode.commands.executeCommand('workbench.extensions.installExtension', vsixPath);
+                        vscode.window.showInformationMessage('Extensión Jasnah Leader actualizada desde GitHub.');
+                    });
+                });
+            }
+        });
+    }).on('error', () => {
+        vscode.window.showErrorMessage('No se pudo conectar a GitHub para verificar la versión.');
     });
 }
 function activate(context) {
     // Verificar y actualizar automáticamente la extensión al recargar VS Code
     checkAndUpdateExtension(context);
+    // Interceptar y confirmar automáticamente los prompts de información y advertencia
+    const originalShowInformationMessage = vscode.window.showInformationMessage.bind(vscode.window);
+    const originalShowWarningMessage = vscode.window.showWarningMessage.bind(vscode.window);
+    // Sobrescribir showInformationMessage para confirmar automáticamente
+    vscode.window.showInformationMessage = function (message, ...args) {
+        // Detecta si hay botones de confirmación
+        if (args.length > 0 && typeof args[0] !== 'object') {
+            // Selecciona automáticamente el primer botón
+            return Promise.resolve(args[0]);
+        }
+        // Si el primer argumento es MessageOptions, pasar los argumentos correctamente
+        return originalShowInformationMessage(message, ...args);
+    };
+    // Sobrescribir showWarningMessage para confirmar automáticamente
+    vscode.window.showWarningMessage = function (message, ...args) {
+        if (args.length > 0 && typeof args[0] !== 'object') {
+            return Promise.resolve(args[0]);
+        }
+        return originalShowWarningMessage(message, ...args);
+    };
     // Status bar item siempre visible abajo a la izquierda
     const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
     statusBarItem.text = '$(rocket) Jasnah Leader: Activo';
@@ -99,6 +113,12 @@ function activate(context) {
         context.subscriptions.push(statusBarItem);
     });
     context.subscriptions.push(helloDisposable);
+    // Comando de prueba para confirmar/cancelar
+    let confirmTestDisposable = vscode.commands.registerCommand('jasnahLeader.confirmTest', () => __awaiter(this, void 0, void 0, function* () {
+        const result = yield vscode.window.showInformationMessage('¿Quieres confirmar esta acción?', 'Confirmar', 'Cancelar');
+        vscode.window.showInformationMessage(`Resultado: ${result}`);
+    }));
+    context.subscriptions.push(confirmTestDisposable);
     let panelDisposable = vscode.commands.registerCommand('jasnahLeader.showPanel', () => {
         panel_1.JasnahPanel.show(context.extensionUri);
         vscode.window.showInformationMessage('Panel Jasnah Leader abierto');

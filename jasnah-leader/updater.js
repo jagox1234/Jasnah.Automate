@@ -38,7 +38,7 @@ function updateIfNeeded() {
   getLatestRelease(config.repo, (err, release) => {
     if (err && err.message.includes('Status: 404')) {
       // No existe ninguna release, crear la primera automáticamente
-      const initialVersion = config.currentVersion || '0.1.0';
+  const initialVersion = config.currentVersion;
       console.log('No existe ninguna release. Creando la primera automáticamente...');
       // Auto-commit y push
       const { execSync } = require('child_process');
@@ -56,8 +56,9 @@ function updateIfNeeded() {
       return;
     }
     if (err) return console.error('Error al buscar release:', err);
-    const latestVersion = release.tag_name.replace(/^v/, '');
-    if (latestVersion !== config.currentVersion) {
+  // Always use config.currentVersion for release/tag logic
+  const latestVersion = config.currentVersion;
+  if (release.tag_name.replace(/^v/, '') !== latestVersion) {
       console.log(`Actualizando a versión ${latestVersion}...`);
       // Aquí iría la lógica de descarga e instalación
       config.currentVersion = latestVersion;

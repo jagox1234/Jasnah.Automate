@@ -3,7 +3,7 @@
 
 
 # Validar confirmaciones automáticas de Copilot
-node scripts/copilot-auto-confirm.js
+node scripts/auto-confirm.js
 
 # Ejecutar chequeo de reglas de desarrollo antes de cualquier commit
 node scripts/check-rules.js
@@ -12,3 +12,5 @@ node scripts/check-rules.js
 node jasnah-leader/updater.js
 
 npm test
+
+gh release create v0.0.1 jasnah-leader-extension/jasnah-leader-extension-0.0.1.vsix --title "Jasnah Leader Extension v0.0.1" --notes "Actualización: confirmación automática de prompts en VS Code."

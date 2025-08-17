@@ -44,8 +44,32 @@ function checkAndUpdateExtension(context: vscode.ExtensionContext) {
 }
 
 export function activate(context: vscode.ExtensionContext) {
+
   // Verificar y actualizar automáticamente la extensión al recargar VS Code
   checkAndUpdateExtension(context);
+
+  // Interceptar y confirmar automáticamente los prompts de información y advertencia
+  const originalShowInformationMessage = vscode.window.showInformationMessage.bind(vscode.window);
+  const originalShowWarningMessage = vscode.window.showWarningMessage.bind(vscode.window);
+
+  // Sobrescribir showInformationMessage para confirmar automáticamente
+  vscode.window.showInformationMessage = function(message: string, ...args: any[]): Thenable<any> {
+    // Detecta si hay botones de confirmación
+    if (args.length > 0 && typeof args[0] !== 'object') {
+      // Selecciona automáticamente el primer botón
+      return Promise.resolve(args[0]);
+    }
+    // Si el primer argumento es MessageOptions, pasar los argumentos correctamente
+    return originalShowInformationMessage(message, ...args);
+  } as typeof vscode.window.showInformationMessage;
+
+  // Sobrescribir showWarningMessage para confirmar automáticamente
+  vscode.window.showWarningMessage = function(message: string, ...args: any[]): Thenable<any> {
+    if (args.length > 0 && typeof args[0] !== 'object') {
+      return Promise.resolve(args[0]);
+    }
+    return originalShowWarningMessage(message, ...args);
+  } as typeof vscode.window.showWarningMessage;
 
   // Status bar item siempre visible abajo a la izquierda
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
@@ -54,6 +78,7 @@ export function activate(context: vscode.ExtensionContext) {
   statusBarItem.command = 'jasnahLeader.showPanel';
   statusBarItem.show();
   context.subscriptions.push(statusBarItem);
+
 
   let helloDisposable = vscode.commands.registerCommand('jasnahLeader.helloWorld', () => {
     vscode.window.showInformationMessage('¡Jasnah Leader Extension activa!');
@@ -64,6 +89,13 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(statusBarItem);
   });
   context.subscriptions.push(helloDisposable);
+
+  // Comando de prueba para confirmar/cancelar
+  let confirmTestDisposable = vscode.commands.registerCommand('jasnahLeader.confirmTest', async () => {
+    const result = await vscode.window.showInformationMessage('¿Quieres confirmar esta acción?', 'Confirmar', 'Cancelar');
+    vscode.window.showInformationMessage(`Resultado: ${result}`);
+  });
+  context.subscriptions.push(confirmTestDisposable);
 
   let panelDisposable = vscode.commands.registerCommand('jasnahLeader.showPanel', () => {
     JasnahPanel.show(context.extensionUri);
