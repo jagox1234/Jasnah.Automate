@@ -1,0 +1,14 @@
+{
+  "name": "jasnah-automate-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root package for Jasnah.Automate governance and automation.",
+  "scripts": {
+    "prepare": "husky install",
+    "test": "echo 'Sin tests definidos aún' && exit 0"
+  },
+  "devDependencies": {
+    "husky": "^8.0.0",
+    "typescript": "^5.9.2"
+  }
+}

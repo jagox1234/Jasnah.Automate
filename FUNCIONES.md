@@ -10,11 +10,16 @@ Copilot debe **verificar siempre que estas funciones sigan funcionando** despué
 
 ---
 
+
 ## 🔹 Lista actual
 
 - `autoCommit()` → Genera commits automáticamente tras pasar tests.  
 - `autoRelease()` → Crea una release en GitHub automáticamente tras cumplir un objetivo.  
 - `autoUpdate()` → Descarga e instala la última versión desde GitHub Releases.
+
+- `updater automático Jasnah.Leader` → Estructura base y actualización automática implementadas y sincronizadas.
+- `auto-release objetivo` → Implementa auto-release en GitHub cada vez que se cumple un objetivo.
+- `init-repo` → Repositorio inicializado y sincronizado con main.
 
 ---
 

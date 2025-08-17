@@ -9,17 +9,26 @@ Copilot debe leer este archivo **solo después de comprobar que todo funciona bi
 
 ---
 
+
+
 ## 🔹 Objetivos activos
+
 *(vacío al inicio, añadir el primer objetivo aquí)*
 
+- Dejar la extensión Jasnah.Leader funcionando en VS Code.
 - Integrar OpenAI API para dar órdenes a Copilot.
 - Establecer sistema de tests iniciales.
+
+- Implementar panel lateral personalizado con estado y logs.
+- Añadir notificaciones informativas (toasts) para acciones relevantes.
+- Barra de estado con indicadores de actividad.
+- Mensajes de éxito/error tras cada comando ejecutado.
+- Modal de confirmación para acciones críticas.
+- Historial de operaciones y logs accesibles desde la UI.
+
+- Confirmación automática de acciones npm y comandos que requieran confirmación (ej: npm install, prompts, etc.).
 
 ---
 
 ## ✅ Objetivos cumplidos
-*(vacío al inicio, se moverán a FUNCIONES.md una vez validados)*
-
-- Implementar auto-release en GitHub cada vez que se cumple un objetivo.
-- Estructura base y updater automático de Jasnah.Leader implementados y sincronizados.
-- Repositorio inicializado y sincronizado con main.
+*(vacío al inicio, se irán añadiendo aquí los nuevos cumplidos)*

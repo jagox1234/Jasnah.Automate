@@ -1,3 +1,7 @@
+--- LOG 2025-08-17 ---
+Rules loaded ✅ – Development mode active
+FUNCIONES.md y OBJETIVOS.md actualizados y sincronizados.
+Objetivos visuales añadidos: panel lateral, toasts, barra de estado, mensajes, modal y logs UI.
 
 # Development Rules (Jasnah.Automate)
 

@@ -19,6 +19,10 @@
       {
         "command": "jasnahLeader.helloWorld",
         "title": "Jasnah Leader: Hello World"
+      },
+      {
+        "command": "jasnahLeader.showPanel",
+        "title": "Jasnah Leader: Mostrar Panel de Estado"
       }
     ]
   },
@@ -27,12 +31,14 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "test": "node ./out/test/runTest.js",
-    "package": "vsce package"
+    "package": "vsce package",
+    "prepare": "husky install"
   },
   "devDependencies": {
     "@types/vscode": "^1.70.0",
     "typescript": "^4.9.5",
     "vsce": "^2.15.0",
-    "vscode-test": "^1.5.2"
+    "vscode-test": "^1.5.2",
+    "husky": "^8.0.0"
   }
 }
