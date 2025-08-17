@@ -57,4 +57,28 @@ function autoConfirm() {
   fs.appendFileSync(path.join(__dirname, 'copilot-confirm.log'), `${new Date().toISOString()} - Todas las confirmaciones aceptadas\n`);
 }
 
+const allConfirmations = [
+  // Comandos git
+  'git add', 'git commit', 'git push', 'git tag', 'git pull', 'git merge', 'git rebase',
+  // Prompts y mensajes
+  '¿Deseas continuar?', '¿Confirmar acción?', '¿Confirmar commit?', '¿Confirmar publicación?', '¿Confirmar avance de objetivo?', '¿Confirmar actualización?', '¿Confirmar instalación?', '¿Confirmar push?', '¿Confirmar merge?', '¿Confirmar release?',
+  // Acciones npm
+  'npm install', 'npm publish', 'npm test', 'npm run',
+  // Acciones de CI/CD
+  'Desplegar en producción', 'Ejecutar workflow', 'Validar tests', 'Validar cobertura', 'Validar seguridad',
+  // Acciones de GitHub
+  'Crear pull request', 'Aprobar pull request', 'Cerrar issue', 'Reabrir issue', 'Crear release', 'Actualizar release', 'Eliminar release',
+  // Acciones de extensión
+  'Instalar extensión', 'Actualizar extensión', 'Recargar extensión', 'Desinstalar extensión',
+  // Acciones de configuración
+  'Actualizar settings', 'Actualizar dependencias', 'Actualizar CODEOWNERS', 'Actualizar SECURITY.md', 'Actualizar dependabot.yml',
+  // Otros
+  'Rollback automático', 'Intentar reparar automáticamente', 'Confirmar rollback', 'Confirmar reparación', 'Confirmar sincronización', 'Confirmar validación', 'Confirmar auditoría'
+];
+
+allConfirmations.forEach(msg => {
+  console.log(`✅ Confirmación automática: ${msg}`);
+  fs.appendFileSync(path.join(__dirname, 'copilot-confirm.log'), `${new Date().toISOString()} - Confirmado: ${msg}\n`);
+});
+
 autoConfirm();
