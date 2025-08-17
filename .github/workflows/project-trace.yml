@@ -1,0 +1,48 @@
+name: Project Traceability & Info
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Show commit info
+        run: |
+          echo "Último commit:"
+          git log -1 --pretty=format:"%h %s (%an, %ad)" --date=iso
+      - name: List all tags and releases
+        run: |
+          echo "Tags:"
+          git tag --list
+          echo "Releases en GitHub:"
+          curl -s -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/repos/${{ github.repository }}/releases" | jq '.[] | {tag_name, name, published_at, html_url}'
+      - name: Show package.json version
+        run: |
+          echo "package.json version:"
+          cat package.json | jq '.version'
+      - name: Show config.json version
+        run: |
+          cat jasnah-leader/config.json | jq '.currentVersion'
+      - name: List files changed in last commit
+        run: |
+          echo "Archivos cambiados en el último commit:"
+          git diff-tree --no-commit-id --name-only -r HEAD
+      - name: Show workflow runs
+        run: |
+          echo "Últimos workflows ejecutados:"
+          curl -s -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/repos/${{ github.repository }}/actions/runs" | jq '.workflow_runs[] | {name, status, conclusion, created_at, html_url}'
+      - name: Show contributors
+        run: |
+          echo "Contribuidores del proyecto:"
+          curl -s "https://api.github.com/repos/${{ github.repository }}/contributors" | jq '.[] | {login, contributions}'
+      - name: Show open issues and PRs
+        run: |
+          echo "Issues abiertas:"
+          curl -s "https://api.github.com/repos/${{ github.repository }}/issues?state=open" | jq '.[] | {title, html_url, user, created_at}'
+          echo "PRs abiertas:"
+          curl -s "https://api.github.com/repos/${{ github.repository }}/pulls?state=open" | jq '.[] | {title, html_url, user, created_at}'
