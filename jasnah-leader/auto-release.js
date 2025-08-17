@@ -63,5 +63,5 @@ function autoReleaseOnObjective(objective, version) {
   );
 }
 
-// Para integración real, invocar autoReleaseOnObjective() tras cumplir un objetivo
-// autoReleaseOnObjective('Ejemplo de objetivo', '0.1.1');
+
+module.exports = { autoReleaseOnObjective };
