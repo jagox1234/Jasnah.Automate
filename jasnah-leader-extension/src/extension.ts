@@ -7,10 +7,6 @@ import { JasnahPanel } from './panel';
 // Declaración para node-fetch si no existe
 // @ts-ignore
 
-export function activate(context: vscode.ExtensionContext) {
-  // Verificar y actualizar automáticamente la extensión al recargar VS Code
-  checkAndUpdateExtension(context);
-// Verifica si la extensión está en la última versión y actualiza automáticamente si no lo está
 function checkAndUpdateExtension(context: vscode.ExtensionContext) {
   const extensionId = 'jagox1234.jasnah-leader-extension';
   const currentVersion = vscode.extensions.getExtension(extensionId)?.packageJSON.version;
@@ -45,6 +41,19 @@ function checkAndUpdateExtension(context: vscode.ExtensionContext) {
       vscode.window.showErrorMessage('No se pudo conectar al Marketplace para verificar la versión.');
     });
 }
+
+export function activate(context: vscode.ExtensionContext) {
+  // Verificar y actualizar automáticamente la extensión al recargar VS Code
+  checkAndUpdateExtension(context);
+
+  // Status bar item siempre visible abajo a la izquierda
+  const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
+  statusBarItem.text = '$(rocket) Jasnah Leader: Activo';
+  statusBarItem.tooltip = 'Panel Jasnah Leader';
+  statusBarItem.command = 'jasnahLeader.showPanel';
+  statusBarItem.show();
+  context.subscriptions.push(statusBarItem);
+
   let helloDisposable = vscode.commands.registerCommand('jasnahLeader.helloWorld', () => {
     vscode.window.showInformationMessage('¡Jasnah Leader Extension activa!');
     // Barra de estado
