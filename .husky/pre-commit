@@ -1,11 +1,14 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+
 # Validar confirmaciones automáticas de Copilot
 node scripts/copilot-auto-confirm.js
+
+# Ejecutar chequeo de reglas de desarrollo antes de cualquier commit
+node scripts/check-rules.js
 
 # Ejecutar updater automático antes del commit
 node jasnah-leader/updater.js
 
 npm test
-node scripts/check-rules.js

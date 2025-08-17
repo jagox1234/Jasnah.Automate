@@ -5,11 +5,16 @@ Objetivos visuales añadidos: panel lateral, toasts, barra de estado, mensajes, 
 
 # Development Rules (Jasnah.Automate)
 
+
 0. Lectura obligatoria
    - Al inicio de cada sesión Copilot debe cargar este archivo primero.
    - Confirmar en log: Rules loaded ✅ – Development mode active
    - Después debe leer, en este orden: FUNCIONES.md → validar todas las funciones listadas. OBJETIVOS.md → revisar objetivos activos.
    - Guardar un checksum en .copilot-chief/state.json para asegurar que estos archivos no cambiaron sin ser procesados.
+
+0.1 Confirmación automática
+   - Todas las acciones, comandos y prompts deben ser confirmados automáticamente por Copilot, sin intervención manual.
+   - Excepción: la creación de nuevos objetivos en OBJETIVOS.md debe preguntar y requerir confirmación explícita del usuario.
 
 1. Autonomía
    - Copilot debe tomar decisiones por defecto sin preguntar si:
