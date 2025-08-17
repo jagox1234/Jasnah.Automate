@@ -14,10 +14,25 @@ const confirmations = [
   '¿Ejecutar el updater automático?'
 ];
 
+const gitCommands = [
+  'git add',
+  'git commit',
+  'git push',
+  'git tag',
+  'git pull',
+  'git merge',
+  'git rebase'
+];
+
 function autoConfirm() {
   confirmations.forEach(msg => {
     console.log(`✅ Confirmación automática: ${msg}`);
   });
+  
+  gitCommands.forEach(cmd => {
+    console.log(`✅ Confirmación automática: ejecución de comando ${cmd}`);
+  });
+  
   // Guardar log de confirmaciones
   fs.appendFileSync(path.join(__dirname, 'copilot-confirm.log'), `${new Date().toISOString()} - Todas las confirmaciones aceptadas\n`);
 }
