@@ -32,7 +32,7 @@
     "watch": "tsc -watch -p ./",
     "test": "node ./out/test/runTest.js",
     "package": "vsce package",
-    "prepare": "husky install"
+    "prepare": "[ \"$CI\" = \"true\" ] || husky install"
   },
   "devDependencies": {
     "@types/vscode": "^1.70.0",

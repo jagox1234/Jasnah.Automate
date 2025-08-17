@@ -4,42 +4,43 @@ import fetch from 'node-fetch';
 
 import * as vscode from 'vscode';
 import { JasnahPanel } from './panel';
+import * as https from 'https';
+import * as fs from 'fs';
+import * as path from 'path';
+
 // Declaración para node-fetch si no existe
 // @ts-ignore
 
 function checkAndUpdateExtension(context: vscode.ExtensionContext) {
   const extensionId = 'jagox1234.jasnah-leader-extension';
   const currentVersion = vscode.extensions.getExtension(extensionId)?.packageJSON.version;
-  // Consulta la última versión publicada en el Marketplace usando fetch
-  const body = JSON.stringify({
-    filters: [{
-      criteria: [{
-        filterType: 7,
-        value: extensionId
-      }]
-    }],
-    flags: 0x1 | 0x2 | 0x80
-  });
-  fetch('https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json;api-version=3.0-preview.1'
-    },
-    body
-  })
-    .then(async (response: any) => {
-      if (!response.ok) throw new Error('No se pudo consultar el Marketplace');
-      const result = await response.json();
-      const latestVersion = result.results[0]?.extensions[0]?.versions[0]?.version;
-      if (latestVersion && currentVersion && latestVersion !== currentVersion) {
-        vscode.window.showInformationMessage(`Actualizando Jasnah Leader a la versión ${latestVersion}...`);
-        vscode.commands.executeCommand('workbench.extensions.action.updateExtension', extensionId);
+  // Consulta la última release en GitHub
+  https.get('https://api.github.com/repos/jagox1234/Jasnah.Automate/releases/latest', {
+    headers: { 'User-Agent': 'VSCode' }
+  }, (res) => {
+    let data = '';
+    res.on('data', chunk => data += chunk);
+    res.on('end', () => {
+      const release = JSON.parse(data);
+      const latestVersion = release.tag_name?.replace(/^v/, '');
+      const asset = release.assets?.find((a: any) => a.name.endsWith('.vsix'));
+      if (latestVersion && currentVersion && latestVersion !== currentVersion && asset) {
+        vscode.window.showInformationMessage(`Descargando e instalando Jasnah Leader v${latestVersion} desde GitHub...`);
+        const vsixPath = path.join(context.globalStorageUri.fsPath, asset.name);
+        const file = fs.createWriteStream(vsixPath);
+        https.get(asset.browser_download_url, (response) => {
+          response.pipe(file);
+          file.on('finish', () => {
+            file.close();
+            vscode.commands.executeCommand('workbench.extensions.installExtension', vsixPath);
+            vscode.window.showInformationMessage('Extensión Jasnah Leader actualizada desde GitHub.');
+          });
+        });
       }
-    })
-    .catch(() => {
-      vscode.window.showErrorMessage('No se pudo conectar al Marketplace para verificar la versión.');
     });
+  }).on('error', () => {
+    vscode.window.showErrorMessage('No se pudo conectar a GitHub para verificar la versión.');
+  });
 }
 
 export function activate(context: vscode.ExtensionContext) {
