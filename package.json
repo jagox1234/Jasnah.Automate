@@ -11,7 +11,7 @@
     "@types/node-fetch": "^2.6.13",
     "husky": "^8.0.0",
     "mocha": "^11.7.1",
-    "typescript": "^5.9.2"
+    "typescript": "^6.0.2"
   },
   "dependencies": {
     "node-fetch": "^2.7.0"
